@@ -1,0 +1,22 @@
+const modal=document.getElementById('bookingModal');
+const openers=document.querySelectorAll('.open-booking');
+const closeBtn=document.querySelector('.modal-close');
+const form=document.getElementById('bookingForm');
+const success=document.querySelector('.form-success');
+const toast=document.querySelector('.toast');
+const dateInput=form.querySelector('input[type="date"]');
+dateInput.min=new Date().toISOString().split('T')[0];
+function openModal(service){modal.classList.add('visible');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(service) form.service.value=service;setTimeout(()=>form.name.focus(),80)}
+function closeModal(){modal.classList.remove('visible');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(()=>{form.hidden=false;success.hidden=true;form.reset();dateInput.min=new Date().toISOString().split('T')[0]},250)}
+openers.forEach(el=>el.addEventListener('click',()=>openModal(el.closest('.care-card')?.dataset.service)));
+closeBtn.addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('visible'))closeModal()});
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const details=new FormData(form);const message=`Hello DemoDental Clinic, I would like to request an appointment.\n\nName: ${details.get('name')}\nMy phone: ${details.get('phone')}\nService: ${details.get('service')}\nPreferred date: ${details.get('date')}`;window.open(`https://wa.me/918983472076?text=${encodeURIComponent(message)}`,'_blank','noopener');form.hidden=true;success.hidden=false;showToast('WhatsApp message prepared');});
+document.querySelector('.modal-done').addEventListener('click',closeModal);
+function showToast(message){toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3000)}
+document.querySelectorAll('.faq-item button').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.parentElement;document.querySelectorAll('.faq-item').forEach(other=>{if(other!==item)other.classList.remove('open')});item.classList.toggle('open')}));
+document.querySelectorAll('.care-card').forEach(card=>card.addEventListener('click',()=>{document.querySelectorAll('.care-card').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');openModal(card.dataset.service)}));
+const reviews=[{text:'I had been putting off my dental visit for years. The DemoDental team made me feel so comfortable from the moment I walked in — and I finally love my smile again.',name:'Neha S.',initials:'NS',service:'Cosmetic Dentistry'},{text:'Every detail feels considered, from the calm studio to the way the dentist explains everything. I never feel rushed here.',name:'Arjun K.',initials:'AK',service:'General Dentistry'},{text:'The aligner journey has been so easy to follow. I can already see the difference, and I feel supported at every step.',name:'Riya P.',initials:'RP',service:'Orthodontics'}];let reviewIndex=0;
+function renderReview(){const r=reviews[reviewIndex];document.getElementById('reviewText').textContent=r.text;document.getElementById('reviewName').textContent=r.name;document.getElementById('reviewAvatar').textContent=r.initials;document.querySelector('.review-meta small').textContent=r.service}
+document.getElementById('nextReview').addEventListener('click',()=>{reviewIndex=(reviewIndex+1)%reviews.length;renderReview()});document.getElementById('prevReview').addEventListener('click',()=>{reviewIndex=(reviewIndex+reviews.length-1)%reviews.length;renderReview()});
+const menuToggle=document.querySelector('.menu-toggle');const mobileMenu=document.querySelector('.mobile-menu');menuToggle.addEventListener('click',()=>{const open=mobileMenu.classList.toggle('visible');menuToggle.setAttribute('aria-expanded',open);mobileMenu.setAttribute('aria-hidden',!open)});mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.classList.remove('visible');menuToggle.setAttribute('aria-expanded','false')}));
+document.querySelectorAll('.hero-photo,.approach-visual>img,.side-image img,.gallery-grid img,.care-photo').forEach((photo,index)=>{photo.addEventListener('click',()=>{photo.classList.remove('photo-shift');void photo.offsetWidth;photo.style.setProperty('--photo-drift',index%2===0?'7px':'-7px');photo.classList.add('photo-shift');setTimeout(()=>photo.classList.remove('photo-shift'),650)})});
