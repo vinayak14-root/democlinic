@@ -47,3 +47,6 @@ Open `index.html` directly in a browser. No build step or package installation i
 - Vercel headers restrict framing, unsafe objects, browser permissions, and unapproved script sources.
 - The WhatsApp booking link intentionally sends the form details to the clinic number `8983472076` after the visitor submits the form.
 - Replace the placeholder domain and Google token before launch.
+
+<meta name="google-site-verification" content="r7OXFQsi_G3ex5UqZQBiWWGFvymd6KPbZL-TYpvkJzc" />
+
